@@ -188,7 +188,8 @@
           </a>
         </li>
         <li class="nav-item has-treeview">
-          <a href="#" class="nav-link">
+          <a href="{{ route('landlord.payment.show') }}"
+            class="nav-link {{ Request::is('landlord/payment-info') ? 'active' : '' }}">
           <i class="fa fa-credit-card" aria-hidden="true"></i>
             <p class="pl-2">
               Payment

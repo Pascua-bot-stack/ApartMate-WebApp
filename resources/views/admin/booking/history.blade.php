@@ -26,7 +26,7 @@
                           <th>Rent</th>
                           <th>Renter Name</th>
                           <th>Renter Contact</th>
-                          <th>Renter Nid</th>
+                          <th>Renter National ID</th>
                           <th>Renter Email</th>
                           <th>Action</th>
                         </tr>

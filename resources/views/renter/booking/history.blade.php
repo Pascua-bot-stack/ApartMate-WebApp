@@ -27,7 +27,7 @@
                           <th>Renter Name</th>
                           <th>Landlord Name</th>
                           <th>Landlord Contact</th>
-                          <th>Landlord Nid</th>
+                          <th>Landlord National ID</th>
                           <th>Landlord Email</th>
                           
                        

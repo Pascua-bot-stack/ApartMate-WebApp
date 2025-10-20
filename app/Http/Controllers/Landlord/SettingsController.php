@@ -76,4 +76,33 @@ class SettingsController extends Controller
         session()->flash('success', 'Profile Updated Successfully');
         return redirect(route('landlord.profile.show'));
     }
+
+    public function showPayment(){
+        // Get all bookings for the current landlord
+        $payments = \App\Booking::where('landlord_id', Auth::id())
+            ->with('renter')
+            ->orderBy('created_at', 'desc')
+            ->paginate(10);
+
+        // Calculate payment statistics
+        $totalEarnings = \App\Booking::where('landlord_id', Auth::id())
+            ->where('booking_status', 'booked')
+            ->sum('rent');
+
+        $monthlyEarnings = \App\Booking::where('landlord_id', Auth::id())
+            ->where('booking_status', 'booked')
+            ->whereMonth('created_at', now()->month)
+            ->whereYear('created_at', now()->year)
+            ->sum('rent');
+
+        $activeRentals = \App\Booking::where('landlord_id', Auth::id())
+            ->where('booking_status', 'booked')
+            ->count();
+
+        $pendingPayments = \App\Booking::where('landlord_id', Auth::id())
+            ->where('booking_status', 'requested')
+            ->sum('rent');
+
+        return view('landlord.payment.index', compact('payments', 'totalEarnings', 'monthlyEarnings', 'activeRentals', 'pendingPayments'));
+    }
 }
