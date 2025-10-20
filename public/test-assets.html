@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asset Test - House Rent</title>
+    
+    <!-- Local Assets -->
+    <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/fontawesome/all.css">
+    <link rel="stylesheet" href="vendor/fonts/roboto.css">
+    <link rel="stylesheet" href="vendor/fonts/nunito.css">
+    <link rel="stylesheet" href="vendor/baguettebox/baguetteBox.min.css">
+    
+    <style>
+        body { font-family: 'Roboto', sans-serif; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; }
+        .success { color: green; }
+        .error { color: red; }
+        .icon-test { font-size: 24px; margin: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center mb-5">House Rent - Asset Test Page</h1>
+        
+        <div class="test-section">
+            <h3>Bootstrap CSS Test</h3>
+            <div class="alert alert-success">
+                <i class="fas fa-check"></i> Bootstrap CSS is loading correctly!
+            </div>
+            <button class="btn btn-primary">Primary Button</button>
+            <button class="btn btn-secondary">Secondary Button</button>
+        </div>
+        
+        <div class="test-section">
+            <h3>Font Awesome Icons Test</h3>
+            <div class="icon-test">
+                <i class="fas fa-home"></i> Home
+                <i class="fas fa-user"></i> User
+                <i class="fas fa-cog"></i> Settings
+                <i class="fas fa-search"></i> Search
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>Google Fonts Test</h3>
+            <p style="font-family: 'Roboto', sans-serif; font-weight: 300;">Roboto Light (300)</p>
+            <p style="font-family: 'Roboto', sans-serif; font-weight: 400;">Roboto Regular (400)</p>
+            <p style="font-family: 'Roboto', sans-serif; font-weight: 500;">Roboto Medium (500)</p>
+            <p style="font-family: 'Nunito', sans-serif;">Nunito Font</p>
+        </div>
+        
+        <div class="test-section">
+            <h3>JavaScript Libraries Test</h3>
+            <button class="btn btn-info" onclick="testSweetAlert()">Test SweetAlert2</button>
+            <button class="btn btn-warning" onclick="testBootstrap()">Test Bootstrap JS</button>
+            <div id="test-results" class="mt-3"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>Offline Status</h3>
+            <div id="offline-status">
+                <span id="connection-status" class="badge badge-success">Online</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="vendor/jquery/jquery-3.4.1.slim.min.js"></script>
+    <script src="vendor/popper/popper.min.js"></script>
+    <script src="vendor/bootstrap/bootstrap.min.js"></script>
+    <script src="vendor/sweetalert2/sweetalert2.min.js"></script>
+    <script src="vendor/baguettebox/baguetteBox.min.js"></script>
+    
+    <script>
+        // Test SweetAlert2
+        function testSweetAlert() {
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({
+                    title: 'Success!',
+                    text: 'SweetAlert2 is working correctly!',
+                    icon: 'success'
+                });
+            } else {
+                document.getElementById('test-results').innerHTML = 
+                    '<div class="alert alert-danger">SweetAlert2 not loaded</div>';
+            }
+        }
+        
+        // Test Bootstrap JS
+        function testBootstrap() {
+            if (typeof $ !== 'undefined' && $.fn.tooltip) {
+                document.getElementById('test-results').innerHTML = 
+                    '<div class="alert alert-success">Bootstrap JS is working correctly!</div>';
+            } else {
+                document.getElementById('test-results').innerHTML = 
+                    '<div class="alert alert-danger">Bootstrap JS not loaded</div>';
+            }
+        }
+        
+        // Monitor online/offline status
+        function updateConnectionStatus() {
+            const status = navigator.onLine ? 'Online' : 'Offline';
+            const badgeClass = navigator.onLine ? 'badge-success' : 'badge-danger';
+            document.getElementById('connection-status').textContent = status;
+            document.getElementById('connection-status').className = 'badge ' + badgeClass;
+        }
+        
+        window.addEventListener('online', updateConnectionStatus);
+        window.addEventListener('offline', updateConnectionStatus);
+        
+        // Initial status check
+        updateConnectionStatus();
+        
+        // Test jQuery
+        $(document).ready(function() {
+            console.log('jQuery is working correctly!');
+        });
+    </script>
+</body>
+</html>
