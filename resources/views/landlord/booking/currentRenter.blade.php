@@ -108,36 +108,41 @@
  <script src="{{ asset('vendor/sweetalert2/sweetalert2.min.js') }}"></script>
  <script>
      function leave(){
-           const swalWithBootstrapButtons = Swal.mixin({
-                customClass: {
-                confirmButton: 'btn btn-success',
-                cancelButton: 'btn btn-danger'
-                },
-                buttonsStyling: false
-            })
+          if(confirm('Are you sure to leave this renter?')) {
+              event.preventDefault();
+              document.getElementById('accept-form').submit();
+  
+          }
+          //  const swalWithBootstrapButtons = Swal.mixin({
+          //       customClass: {
+          //       confirmButton: 'btn btn-success',
+          //       cancelButton: 'btn btn-danger'
+          //       },
+          //       buttonsStyling: false
+          //   })
             
-            swalWithBootstrapButtons.fire({
-                title: 'Are you sure to leave this renter?',
-                type: 'warning',
-                showCancelButton: true,
-                confirmButtonText: 'Yes!',
-                cancelButtonText: 'No!',
-                reverseButtons: true
-            }).then((result) => {
-                if (result.value) {
+          //   swalWithBootstrapButtons.fire({
+          //       title: 'Are you sure to leave this renter?',
+          //       type: 'warning',
+          //       showCancelButton: true,
+          //       confirmButtonText: 'Yes!',
+          //       cancelButtonText: 'No!',
+          //       reverseButtons: true
+          //   }).then((result) => {
+          //       if (result.value) {
                     
-                    event.preventDefault();
-                    document.getElementById('accept-form').submit();
+          //           event.preventDefault();
+          //           document.getElementById('accept-form').submit();
             
-                } else if (
-                /* Read more about handling dismissals below */
-                result.dismiss === Swal.DismissReason.cancel
-                ) {
-                swalWithBootstrapButtons.fire(
-                    'Cancelled',
-                )
-                }
-            })
+          //       } else if (
+          //       /* Read more about handling dismissals below */
+          //       result.dismiss === Swal.DismissReason.cancel
+          //       ) {
+          //       swalWithBootstrapButtons.fire(
+          //           'Cancelled',
+          //       )
+          //       }
+          //   })
        }	
  </script>
 

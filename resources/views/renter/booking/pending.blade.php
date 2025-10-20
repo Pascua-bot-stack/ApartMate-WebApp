@@ -103,44 +103,12 @@
        }
 
 </script>
- <!-- <script src="{{ asset('vendor/sweetalert2/sweetalert2.min.js') }}"></script>
+ <script src="{{ asset('vendor/sweetalert2/sweetalert2.min.js') }}"></script>
      <script>
          function cancel(){
           if(confirm('Remove this booking?')){
             event.preventDefault();
             document.getElementById('cancel-form').submit();
           }
-     </script> -->
-
-      //      const swalWithBootstrapButtons = Swal.mixin({
-      //           customClass: {
-      //           confirmButton: 'btn btn-success',
-      //           cancelButton: 'btn btn-danger'
-      //           },
-      //           buttonsStyling: false
-      //       })
-            
-      //       swalWithBootstrapButtons.fire({
-      //           title: 'Are you sure to remove this booking?',
-      //           type: 'warning',
-      //           showCancelButton: true,
-      //           confirmButtonText: 'Yes!',
-      //           cancelButtonText: 'No!',
-      //           reverseButtons: true
-      //       }).then((result) => {
-      //           if (result.value) {
-                    
-      //               event.preventDefault();
-      //               document.getElementById('cancel-form').submit();
-            
-      //           } else if (
-      //           /* Read more about handling dismissals below */
-      //           result.dismiss === Swal.DismissReason.cancel
-      //           ) {
-      //           swalWithBootstrapButtons.fire(
-      //               'Cancelled',
-      //           )
-      //           }
-      //       })
-      //  }	
+     </script>
  @endsection
