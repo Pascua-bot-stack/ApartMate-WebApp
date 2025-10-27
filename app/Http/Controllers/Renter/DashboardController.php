@@ -130,4 +130,8 @@ class DashboardController extends Controller
         $payment->load(['booking', 'landlord', 'house']);
         return view('renter.payment.show', compact('payment'));
     }
+
+    public function help(){
+        return view('renter.help.help');
+    }
 }

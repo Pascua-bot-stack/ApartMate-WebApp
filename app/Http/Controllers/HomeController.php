@@ -98,6 +98,9 @@ class HomeController extends Controller
         return view('searchByRange', compact('houses'));
     }
 
+    public function help(){
+        return view('renter.help.help');
+    }
 
     public function booking($house){
         

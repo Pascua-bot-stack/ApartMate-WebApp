@@ -13,10 +13,13 @@ use App\Http\Controllers\Auth\LoginController;
 |
  */
 
+//dashboard route
 Route::get('dashboard', [LoginController::class, 'index'])->name('dashboard');
 
+//home route
 Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('welcome');
 
+//filter routes
 Route::get('/descending-order-houses-price', [App\Http\Controllers\HomeController::class, 'highToLow'])->name('highToLow');
 Route::get('/ascending-order-houses-price', [App\Http\Controllers\HomeController::class, 'lowToHigh'])->name('lowToHigh');
 
@@ -114,6 +117,8 @@ Route::group(['as' => 'renter.', 'prefix' => 'renter', 'middleware' => ['auth', 
         Route::post('review', [App\Http\Controllers\Renter\DashboardController::class, 'review'])->name('review');
         Route::get('review-edit/{id}', [App\Http\Controllers\Renter\DashboardController::class, 'reviewEdit'])->name('review.edit');
         Route::post('review-update/{id}', [App\Http\Controllers\Renter\DashboardController::class, 'reviewUpdate'])->name('review.update');
+
+        Route::get('help', [App\Http\Controllers\Renter\DashboardController::class, 'help'])->name('help');
     });
 
     

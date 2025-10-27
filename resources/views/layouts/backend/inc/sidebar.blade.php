@@ -275,7 +275,7 @@
         </li>
 
         <li class="nav-item has-treeview">
-          <a href="#" class="nav-link">
+          <a href="{{ route('renter.help') }}" class="nav-link">
           <i class="fa fa-info-circle" aria-hidden="true"></i>
             <p class="pl-2">
               Help
