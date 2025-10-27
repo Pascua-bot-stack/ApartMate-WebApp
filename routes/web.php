@@ -85,6 +85,7 @@ Route::group(['as' => 'landlord.', 'prefix' => 'landlord', 'middleware' => ['aut
          *    naa diri ang route for payment sang Landlord
          *    
          */
+        Route::resource('payment', App\Http\Controllers\Landlord\PaymentController::class);
         Route::get('payment-info', [App\Http\Controllers\Landlord\SettingsController::class, 'showPayment'])->name('payment.show');
     });
 
@@ -106,6 +107,9 @@ Route::group(['as' => 'renter.', 'prefix' => 'renter', 'middleware' => ['auth', 
         Route::get('booking/history', [App\Http\Controllers\Renter\DashboardController::class, 'bookingHistory'])->name('booking.history');
         Route::get('pending/booking', [App\Http\Controllers\Renter\DashboardController::class, 'bookingPending'])->name('booking.pending');
         Route::post('pending/booking/cancel/{id}', [App\Http\Controllers\Renter\DashboardController::class, 'cancelBookingRequest'])->name('cancel.booking.request');
+
+        Route::get('payment', [App\Http\Controllers\Renter\DashboardController::class, 'paymentIndex'])->name('payment.index');
+        Route::get('payment/{payment}', [App\Http\Controllers\Renter\DashboardController::class, 'paymentShow'])->name('payment.show');
 
         Route::post('review', [App\Http\Controllers\Renter\DashboardController::class, 'review'])->name('review');
         Route::get('review-edit/{id}', [App\Http\Controllers\Renter\DashboardController::class, 'reviewEdit'])->name('review.edit');

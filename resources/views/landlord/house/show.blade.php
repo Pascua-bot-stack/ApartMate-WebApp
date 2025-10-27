@@ -49,7 +49,7 @@
                                 </tr>
 
                                 <tr>
-                                    <th>Number of belcony</th>
+                                    <th>Number of Ocupants</th>
                                     <td>{{ $house->number_of_belcony }}</td>
                                 </tr>
 

@@ -23,4 +23,8 @@ class House extends Model
     public function reviews(){
         return $this->hasMany(Review::class);
     }
+
+    public function payments(){
+        return $this->hasMany(Payment::class);
+    }
 }

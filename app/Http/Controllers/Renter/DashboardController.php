@@ -6,6 +6,7 @@ use App\Booking;
 use App\Area;
 use App\House;
 use App\Http\Controllers\Controller;
+use App\Payment;
 use App\Review;
 use App\User;
 use Illuminate\Http\Request;
@@ -84,7 +85,18 @@ class DashboardController extends Controller
 
     public function bookingHistory(){
         $books = Booking::where('renter_id', Auth::id())->where('booking_status', '!=' , "requested")->get();
-        return view('renter.booking.history', compact('books'));
+        
+        // Get payment QR codes for each booking
+        $payments = [];
+        if ($books->count() > 0) {
+            $payments = Payment::where('renter_id', Auth::id())
+                ->whereNotNull('qr_code_image')
+                ->whereNotNull('booking_id')
+                ->get()
+                ->keyBy('booking_id');
+        }
+        
+        return view('renter.booking.history', compact('books', 'payments'));
     }
 
     public function bookingPending(){
@@ -97,5 +109,25 @@ class DashboardController extends Controller
 
         session()->flash('success', 'Booking Request Removed Successfully');
         return redirect()->back();
+    }
+
+    public function paymentIndex(){
+        $payments = Payment::where('renter_id', Auth::id())
+            ->with(['booking', 'landlord', 'house'])
+            ->latest()
+            ->paginate(10);
+        
+        return view('renter.payment.index', compact('payments'));
+    }
+
+    public function paymentShow(Payment $payment){
+        // Verify the payment belongs to the authenticated renter
+        if ($payment->renter_id !== Auth::id()) {
+            session()->flash('danger', 'Unauthorized access to payment.');
+            return redirect()->route('renter.payment.index');
+        }
+
+        $payment->load(['booking', 'landlord', 'house']);
+        return view('renter.payment.show', compact('payment'));
     }
 }

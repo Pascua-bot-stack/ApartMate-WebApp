@@ -121,7 +121,7 @@
  <script>
     //Accept Booking Request
      function accept(id){
-        if(confirm('Are you sure to accept his/her booking?')) {
+        if(confirm('Are you sure you want to accept this booking request?')) {
             event.preventDefault();
             document.getElementById('accept-form-'+id).submit();
 
@@ -131,7 +131,7 @@
 
        //Reject Booking Request
         function reject(id){
-        if(confirm('Are you sure to reject his/her booking?')) {
+        if(confirm('Are you sure you want to reject this booking request?')) {
             event.preventDefault();
             document.getElementById('reject-form-'+id).submit();
 

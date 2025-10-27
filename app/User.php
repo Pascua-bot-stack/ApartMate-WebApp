@@ -61,4 +61,14 @@ class User extends Authenticatable
         return $this->hasMany(Review::class);
     }
 
+    public function payments()
+    {
+        return $this->hasMany(Payment::class);
+    }
+
+    public function receivedPayments()
+    {
+        return $this->hasMany(Payment::class, 'landlord_id');
+    }
+
 }

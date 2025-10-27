@@ -33,7 +33,7 @@
                             </div>
 
                             <div class="form-group">
-                                <label for="nid">Nid: </label>
+                                <label for="nid">National ID: </label>
                                 <input type="text" class="form-control" placeholder="Nid" id="nid" name="nid" value="{{ old('nid', $profile->nid) }}">
                             </div>
 

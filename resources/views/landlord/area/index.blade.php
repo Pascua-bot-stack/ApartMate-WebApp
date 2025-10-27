@@ -9,7 +9,7 @@
              
                @include('partial.successMessage')  
 
-              <div class="card mt-5">
+  <div class="card mt-5">
                     <div class="card-header">
                       <h3 class="card-title float-left"><strong>All Areas ({{ $areacount }})</strong></h3>
                       
@@ -66,7 +66,7 @@
                   {{ $areas->links() }}
                 </div>
                    
-            </div>
+  </div>
                   <!-- /.card -->
             </div>
         </div>

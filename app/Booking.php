@@ -13,4 +13,8 @@ class Booking extends Model
     public function renter(){
         return $this->belongsTo(User::class, 'renter_id');
     }
+
+    public function payments(){
+        return $this->hasMany(Payment::class);
+    }
 }

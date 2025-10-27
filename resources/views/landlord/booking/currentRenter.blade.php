@@ -22,11 +22,11 @@
                         <tr>
                           <th>Address</th>
                           <th>Entry</th>
-                          <th>Leave</th>
+                          <th>Status</th>
                           <th>Rent</th>
                           <th>Renter Name</th>
                           <th>Renter Contact</th>
-                          <th>Renter Nid</th>
+                          <th>National ID</th>
                           <th>Renter Email</th>
                           <th>Action</th>
                         </tr>

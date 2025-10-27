@@ -10,11 +10,11 @@
 
                 <div class="card my-5 mx-4">
                     <div class="card-header">
-                      <h3 class="card-title float-left"><strong>Booking History ({{ $books->count() }})</strong></h3>
+                      <h3 class="card-title float-left"><strong>Booking History ({{ $books->count() ?? 0 }})</strong></h3>
                       
                     </div>
                     <!-- /.card-header -->
-                    @if ($books->count() > 0)
+                    @if (isset($books) && $books->count() > 0)
                     <div class="">
                     <div class="table-responsive">
                       <table id="dataTableId" class="table table-bordered table-striped table-background">
@@ -29,7 +29,7 @@
                           <th>Landlord Contact</th>
                           <th>Landlord National ID</th>
                           <th>Landlord Email</th>
-                          
+                          <th>GCash QR Code</th>
                        
                         </tr>
                         </thead>
@@ -75,7 +75,14 @@
                                 This landlord is deleted by admin
                             @endisset
                           </td>
-                         
+                          <td>
+                            @if(isset($payments) && isset($payments[$book->id]) && isset($payments[$book->id]->qr_code_image) && $payments[$book->id]->qr_code_image)
+                                <img src="{{ asset('storage/' . $payments[$book->id]->qr_code_image) }}" alt="GCash QR Code" style="max-width: 100px; height: auto; cursor: pointer;" onclick="openImageModal('{{ asset('storage/' . $payments[$book->id]->qr_code_image) }}')">
+                                <br><small class="text-muted">Click to zoom</small>
+                            @else
+                                <span class="text-muted">No QR code available</span>
+                            @endif
+                          </td>
                           
                         </tr>
                         @endforeach    
@@ -97,6 +104,30 @@
             </div>
         </div>
     </div><!-- /.container -->
+
+    <!-- Image Modal -->
+    <div class="modal fade" id="imageModal" tabindex="-1" role="dialog" aria-labelledby="imageModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="imageModalLabel">GCash QR Code</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body text-center">
+                    <img id="modalImage" src="" alt="GCash QR Code" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openImageModal(imageSrc) {
+            document.getElementById('modalImage').src = imageSrc;
+            $('#imageModal').modal('show');
+        }
+    </script>
  @endsection
 
  

@@ -109,7 +109,7 @@
         </li>
         <li class="nav-item has-treeview">
           <a href="{{ route('welcome') }}" class="nav-link">
-            <i class="fas fa-border-style"></i>
+            <i class="fa fa-chevron-circle-left" aria-hidden="true"></i>
             <p class="pl-2">
               Go To Home Page
             </p>
@@ -188,17 +188,17 @@
           </a>
         </li>
         <li class="nav-item has-treeview">
-          <a href="{{ route('landlord.payment.show') }}"
-            class="nav-link {{ Request::is('landlord/payment-info') ? 'active' : '' }}">
+          <a href="{{ route('landlord.payment.index') }}"
+            class="nav-link {{ Request::is('landlord/payment*') ? 'active' : '' }}">
           <i class="fa fa-credit-card" aria-hidden="true"></i>
             <p class="pl-2">
-              Payment
+              Payment Management
             </p>
           </a>
         </li>
         <li class="nav-item has-treeview">
           <a href="{{ route('welcome') }}" class="nav-link">
-            <i class="fas fa-border-style"></i>
+            <i class="fa fa-chevron-circle-left" aria-hidden="true"></i>
             <p class="pl-2">
               Go To Home Page
             </p>
@@ -266,7 +266,7 @@
           </a>
         </li>
         <li class="nav-item has-treeview">
-          <a href="#" class="nav-link">
+          <a href="{{ route('renter.payment.index') }}" class="nav-link {{ Request::is('renter/payment*') ? 'active' : '' }}">
           <i class="fa fa-credit-card" aria-hidden="true"></i>
             <p class="pl-2">
               Payment
