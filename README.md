@@ -21,3 +21,5 @@ code .
 php artisan key:generate
 php artisan serve
 ```
+- after typing the commands
+- go to http://127.0.0.1:8000/
