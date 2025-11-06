@@ -2,8 +2,8 @@
 apartmate app dev
 
 # How To Install
-- download and install github desktop
-- clone this [repository](https://github.com/Khryz-Navarro/ApartMate-WebApp) to C: drive /laragon/www
+- download and install laragon and GitHub Desktop
+- clone [this repository](https://github.com/Khryz-Navarro/ApartMate-WebApp) to C:\laragon\www
 - open laragon and start all
 - open terminal type this commands
 
