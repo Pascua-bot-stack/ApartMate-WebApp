@@ -3,4 +3,20 @@ apartmate app dev
 
 # How To Install
 - download and install github desktop
-- clone [repository](https://github.com/Khryz-Navarro/ApartMate-WebApp)
+- clone this [repository](https://github.com/Khryz-Navarro/ApartMate-WebApp) to C: drive /laragon//www
+- open laragon and start all
+- open terminal type this commands
+
+```bash
+cd ApartMate
+composer install
+code .
+```
+## On VS CODE
+- copy the ".env.example" file and paste and rename the copy to ".env"
+- then open the terminal on vscode
+- type the following command
+
+```bash
+php artisan key:generate
+```
