@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
+use App\Role;
 
 class RolesTableSeeder extends Seeder
 {
@@ -14,20 +14,19 @@ class RolesTableSeeder extends Seeder
      */
     public function run()
     {
-        DB::table('roles')->insert([
-          'name' => 'Admin',
-          'slug' => 'admin',
-        ]);
+        Role::updateOrCreate(
+            ['slug' => 'admin'],
+            ['name' => 'Admin']
+        );
 
+        Role::updateOrCreate(
+            ['slug' => 'landlord'],
+            ['name' => 'Landlord']
+        );
 
-         DB::table('roles')->insert([
-          'name' => 'Landlord',
-          'slug' => 'landlord',
-        ]);
-
-        DB::table('roles')->insert([
-          'name' => 'Renter',
-          'slug' => 'renter',
-        ]);
+        Role::updateOrCreate(
+            ['slug' => 'renter'],
+            ['name' => 'Renter']
+        );
     }
 }

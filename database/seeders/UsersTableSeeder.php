@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
+use App\User;
 
 class UsersTableSeeder extends Seeder
 {
@@ -14,42 +14,40 @@ class UsersTableSeeder extends Seeder
      */
     public function run()
     {
-        DB::table('users')->insert([
-          'role_id'   => '1',
-          'name'      => 'Mr. Admin',
-          'username'  => 'admin',
-          'email'     => 'admin@gmail.com',
-          'nid'     => '1016227190',
-          'contact'     => '01670605075',
-          'created_at' => '2020-09-18 13:20:14',
-          'updated_at' => '2020-09-18 13:20:14',
-          'password'  => bcrypt('11223344'),
-        ]);
+        User::updateOrCreate(
+            ['username' => 'admin'],
+            [
+                'role_id'   => '1',
+                'name'      => 'Mr. Admin',
+                'email'     => 'admin@gmail.com',
+                'nid'       => '1016227190',
+                'contact'   => '01670605075',
+                'password'  => bcrypt('11223344'),
+            ]
+        );
 
-    DB::table('users')->insert([
-          'role_id'   => '2',
-          'name'      => 'Mr. Landlord',
-          'username'  => 'landlord',
-          'email'     => 'landlord@gmail.com',
-          'nid'     => '1016227150',
-          'contact'     => '01970605076',
-          'created_at' => '2020-09-18 13:20:14',
-          'updated_at' => '2020-09-18 13:20:14',
-          'password'  => bcrypt('11223344'),
-        ]);
+        User::updateOrCreate(
+            ['username' => 'landlord'],
+            [
+                'role_id'   => '2',
+                'name'      => 'Mr. Landlord',
+                'email'     => 'landlord@gmail.com',
+                'nid'       => '1016227150',
+                'contact'   => '01970605076',
+                'password'  => bcrypt('11223344'),
+            ]
+        );
 
-        DB::table('users')->insert([
-          'role_id'   => '3',
-          'name'      => 'Mr. Renter',
-          'username'  => 'renter',
-          'email'     => 'renter@gmail.com',
-          'nid'     => '1016227180',
-          'contact'     => '01870605075',
-          'created_at' => '2020-09-18 13:20:14',
-          'updated_at' => '2020-09-18 13:20:14',
-          'password'  => bcrypt('11223344'),
-        ]);
-
-
+        User::updateOrCreate(
+            ['username' => 'renter'],
+            [
+                'role_id'   => '3',
+                'name'      => 'Mr. Renter',
+                'email'     => 'renter@gmail.com',
+                'nid'       => '1016227180',
+                'contact'   => '01870605075',
+                'password'  => bcrypt('11223344'),
+            ]
+        );
     }
 }
