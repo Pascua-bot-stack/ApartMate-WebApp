@@ -39,15 +39,21 @@
         <li class="nav-item"><a class="nav-link" href="{{ route('login') }}">Login</a></li>
         <li class="nav-item"> <a class="nav-link" href="{{ route('register') }}">Register</a></li>
         @else
-        @if (Auth::user()->role_id == 2)
+        @if (Auth::check() && Auth::user()->role_id == 2)
         <li class="nav-item"><a class="nav-link" href="{{ route('landlord.dashboard') }}">Dashboard</a></li>
         @endif
-        @if (Auth::user()->role_id == 3)
+        @if (Auth::check() && Auth::user()->role_id == 3)
         <li class="nav-item"><a class="nav-link" href="{{ route('renter.dashboard') }}">Dashboard</a></li>
         @endif
-        @if (Auth::user()->role_id == 1)
+        @if (Auth::check() && Auth::user()->role_id == 1)
         <li class="nav-item"><a class="nav-link" href="{{ route('admin.dashboard') }}">Dashboard</a></li>
         @endif
+        <li class="nav-item">
+          <a class="nav-link" href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Logout</a>
+        </li>
+        <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+          @csrf
+        </form>
         @endguest
       </ul>
     </div>

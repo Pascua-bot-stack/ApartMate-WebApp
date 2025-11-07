@@ -166,9 +166,8 @@
 				<div class="col-md-5">
 					<h1 class="text-white">Why Choose Us?</h1>
 					
-					<p class="para-1">Lorem ipsum dolor sit amet, consectetur adipisicing elitim id est laborum.dolore magna alsint occaecat cupidatat non
-                    proident, sunt in culpa qui officia deserunt mollit anim id est laboro.	</p>
-                    <a href="#" style="text-decoration: none">Join Us</a>
+					<p class="para-1">Easily Find your apartment perfect for you</p>
+                    <a href="{{ route('register') }}" style="text-decoration: none">Register Now</a>
 				</div>
 			</div>
 		</div>
@@ -181,12 +180,8 @@
           <div class="row">
             <div class="col-md-6">
               <h1 class="story">Our Story</h1>
-              <p class="pera">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
-              tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
-              quis nostrud exercitation ullamco laboris nisi ut aliquip.</p>
-  
-              <p class="pera">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
-              tempor incididunt ut labore et dolore magna aliqua Ut enim.</p>
+              <p class="pera">Finding the perfect home can be a daunting task, but at ApartMate, we strive to make the process as smooth and enjoyable as possible.</p>
+              <p class="pera">Just like finding a needle in a haystack, our team is dedicated to helping you discover your ideal living space amidst the vast options available.</p>
             </div>
             <div class="col-md-6">
               <img src="{{ asset('frontend/img/about-us.png') }}" class="img-fluid">

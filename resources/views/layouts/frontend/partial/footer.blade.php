@@ -4,9 +4,7 @@
         <div class="row">
           <div class="col-md-4">
             <h2 class="head">About Us</h2>
-            <p style="width: 80%">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
-            tempor incididunt ut labore etiqua. Ut enim ad minim veniam,
-            quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.</p>
+            <p style="width: 80%">At ApartMate, we are committed to helping you find your ideal apartment with ease and convenience.</p>
           </div>
         
           <div class="col-md-4">
