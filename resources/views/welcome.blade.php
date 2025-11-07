@@ -5,6 +5,7 @@
 @endsection
     
 @section('content')
+
     <div id="search">
         <div class="container-fluid">
             <div class="row justify-content-center py-4">
