@@ -5,7 +5,6 @@ apartmate app dev
 - laravel 12
 - composer
 - node js
-- laragon
 - git
 
 # How To Install
