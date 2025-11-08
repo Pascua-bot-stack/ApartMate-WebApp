@@ -10,6 +10,8 @@ apartmate app dev
 ```bash
 cd ApartMate
 composer install
+npm install
+npm run dev
 code .
 ```
 ## On VS CODE
