@@ -1,6 +1,13 @@
 # ApartMate-WebApp
 apartmate app dev
 
+## Dependencies
+- laravel 12
+- composer
+- node js
+- laragon
+- git
+
 # How To Install
 - download and install laragon and GitHub Desktop
 - clone [this repository](https://github.com/Khryz-Navarro/ApartMate-WebApp) to C:\laragon\www
