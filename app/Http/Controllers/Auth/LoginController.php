@@ -45,6 +45,11 @@ class LoginController extends Controller
      * @param  mixed  $user
      * @return mixed
      */
+    public function username()
+{
+    return 'username'; // use username for login
+}
+
     protected function authenticated($request, $user)
     {
         if ($user->role->id == 1) {

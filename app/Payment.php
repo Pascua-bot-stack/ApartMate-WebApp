@@ -17,7 +17,8 @@ class Payment extends Model
         'payment_status',
         'payment_reference',
         'qr_code_image',
-        'notes'
+        'notes',
+        'receipt_path'
     ];
 
     protected $casts = [
