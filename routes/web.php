@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\PrivacyController;
+use App\Http\Controllers\PaymentController;
 
 /*
 |--------------------------------------------------------------------------
@@ -14,10 +16,13 @@ use App\Http\Controllers\Auth\LoginController;
  */
 
 //dashboard route
-Route::get('dashboard', [LoginController::class, 'index'])->name('dashboard');
+//Route::get('dashboard', [LoginController::class, 'index'])->name('dashboard');
 
 //home route
 Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('welcome');
+
+
+Route::get('/privacy', [PrivacyController::class, 'show'])->name('privacy.show');
 
 //filter routes
 Route::get('/descending-order-houses-price', [App\Http\Controllers\HomeController::class, 'highToLow'])->name('highToLow');
@@ -113,12 +118,16 @@ Route::group(['as' => 'renter.', 'prefix' => 'renter', 'middleware' => ['auth', 
 
         Route::get('payment', [App\Http\Controllers\Renter\DashboardController::class, 'paymentIndex'])->name('payment.index');
         Route::get('payment/{payment}', [App\Http\Controllers\Renter\DashboardController::class, 'paymentShow'])->name('payment.show');
+        Route::post('/payments/{payment}/upload-receipt', [PaymentController::class, 'uploadReceipt'])->name('payments.uploadReceipt')->middleware('auth');
+
 
         Route::post('review', [App\Http\Controllers\Renter\DashboardController::class, 'review'])->name('review');
         Route::get('review-edit/{id}', [App\Http\Controllers\Renter\DashboardController::class, 'reviewEdit'])->name('review.edit');
         Route::post('review-update/{id}', [App\Http\Controllers\Renter\DashboardController::class, 'reviewUpdate'])->name('review.update');
 
         Route::get('help', [App\Http\Controllers\Renter\DashboardController::class, 'help'])->name('help');
+        
+        Route::post('/privacy/accept', [PrivacyController::class, 'accept'])->name('privacy.accept')->middleware('auth');
     });
 
     

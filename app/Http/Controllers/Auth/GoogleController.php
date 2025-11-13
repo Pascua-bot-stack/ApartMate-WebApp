@@ -7,7 +7,7 @@ use App\User;
 use Exception;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Socialite;
+use Laravel\Socialite\Facades\Socialite;
 
 class GoogleController extends Controller
 {
@@ -79,8 +79,8 @@ class GoogleController extends Controller
                 return redirect('/home');
             }
         } catch (Exception $e) {
-
-            dd($e->getMessage());
+            \Log::error('Google login error: '.$e->getMessage());
+            return redirect('/login')->withErrors('OAuth failed. Please try again.');
         }
     }
 }

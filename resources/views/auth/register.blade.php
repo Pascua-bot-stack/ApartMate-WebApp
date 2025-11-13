@@ -187,7 +187,7 @@
 
 
             <div class="input-group mb-3">
-               <select name="role_id" class="form-control" value="{{ old('role_id') }}">
+               <select name="role_id" class="form-control" required>
                         <option value="">select a role</option>
                         <option value="2" {{ old('role_id') == 2 ? 'selected' : ''   }} >Landlord</option>
                         <option value="3" {{ old('role_id') == 3 ? 'selected' : ''  }} >Renter</option>
@@ -216,6 +216,14 @@
 
             </div>
             
+<!-- ✅ Data Privacy Checkbox -->
+<div class="form-check mt-3 mb-3 text-light">
+  <input class="form-check-input" type="checkbox" id="privacy" name="privacy" required>
+  <label class="form-check-label" for="privacy">
+    I agree to the <a href="{{ route('privacy.show') }}" target="_blank" class="text-info">Data Privacy Act</a>.
+  </label>
+</div>
+
             <button type="submit" class="btn btn-primary btn-block">Register</button>
         
           </form> 

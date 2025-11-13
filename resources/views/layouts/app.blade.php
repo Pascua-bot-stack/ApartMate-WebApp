@@ -97,5 +97,7 @@
             });
         }
     </script>
+    {{-- other bottom scripts }}
+    @include('partials.privacy_modal')
 </body>
 </html>
