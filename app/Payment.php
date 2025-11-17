@@ -40,6 +40,19 @@ class Payment extends Model
         return null;
     }
 
+    public function getReceiptUrlAttribute()
+    {
+        if (! $this->receipt_path) {
+            return null;
+        }
+
+        if (Storage::disk('public')->exists($this->receipt_path)) {
+            return Storage::url($this->receipt_path);
+        }
+
+        return null;
+    }
+
     public function booking()
     {
         return $this->belongsTo(Booking::class);

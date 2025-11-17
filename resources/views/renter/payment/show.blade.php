@@ -6,6 +6,8 @@
 <div class="container">
         <div class="row justify-content-center">
             <div class="col-md-9">
+                @include('partial.successMessage')
+                
                 <div class="card mt-5">
                     <div class="card-header">
                       <h3 class="card-title float-left"><strong>Payment Details</strong></h3>
@@ -91,6 +93,40 @@
 
                         <div class="row mt-4">
                             <div class="col-md-12">
+                                <h5>Payment Receipt</h5>
+                                @if($payment->receipt_url)
+                                    <div class="mb-3">
+                                        <img src="{{ $payment->receipt_url }}" alt="Payment Receipt" class="img-fluid" style="max-width: 400px; cursor: pointer; border: 1px solid #ddd; padding: 5px;" onclick="openImageModal('{{ $payment->receipt_url }}')">
+                                        <br><small class="text-muted">Click image to zoom</small>
+                                    </div>
+                                    <form action="{{ route('renter.payment.uploadReceipt', $payment->id) }}" method="POST" enctype="multipart/form-data" class="mt-2">
+                                        @csrf
+                                        <div class="form-group">
+                                            <label for="receipt">Update Receipt</label>
+                                            <input type="file" class="form-control-file" id="receipt" name="receipt" accept="image/*" required>
+                                            <small class="form-text text-muted">Upload a new receipt to replace the existing one (Max: 5MB)</small>
+                                        </div>
+                                        <button type="submit" class="btn btn-warning btn-sm">Update Receipt</button>
+                                    </form>
+                                @else
+                                    <div class="alert alert-info">
+                                        <p>No receipt uploaded yet. Please upload your payment receipt after making the payment.</p>
+                                    </div>
+                                    <form action="{{ route('renter.payment.uploadReceipt', $payment->id) }}" method="POST" enctype="multipart/form-data">
+                                        @csrf
+                                        <div class="form-group">
+                                            <label for="receipt">Upload Receipt</label>
+                                            <input type="file" class="form-control-file" id="receipt" name="receipt" accept="image/*" required>
+                                            <small class="form-text text-muted">Upload your payment receipt (Max: 5MB, Formats: JPEG, PNG, JPG, GIF)</small>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary">Upload Receipt</button>
+                                    </form>
+                                @endif
+                            </div>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-12">
                                 <p class="text-muted"><small>Contact your landlord for any payment inquiries.</small></p>
                             </div>
                         </div>
@@ -108,13 +144,13 @@
         <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="imageModalLabel">GCash QR Code</h5>
+                    <h5 class="modal-title" id="imageModalLabel">Image Preview</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
                 <div class="modal-body text-center">
-                    <img id="modalImage" src="" alt="GCash QR Code" class="img-fluid">
+                    <img id="modalImage" src="" alt="Image Preview" class="img-fluid">
                 </div>
             </div>
         </div>

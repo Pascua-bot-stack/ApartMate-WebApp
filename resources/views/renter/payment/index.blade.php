@@ -25,6 +25,7 @@
                             <th>Status</th>
                             <th>Payment Method</th>
                             <th>GCash QR Code</th>
+                            <th>Receipt</th>
                             <th>Action</th>
                         </tr>
                         </thead>
@@ -49,12 +50,20 @@
                             @endif
                           </td>
                           <td>
+                            @if($payment->receipt_url)
+                                <span class="badge badge-success">Uploaded</span>
+                                <br><small class="text-muted">View in details</small>
+                            @else
+                                <span class="badge badge-warning">Not Uploaded</span>
+                            @endif
+                          </td>
+                          <td>
                             <a href="{{ route('renter.payment.show', $payment->id) }}" class="btn btn-info btn-sm">View Details</a>
                           </td>
                         </tr>
                         @empty
                         <tr>
-                          <td colspan="7" class="text-center">No payments found.</td>
+                          <td colspan="8" class="text-center">No payments found.</td>
                         </tr>
                         @endforelse
                         </tbody>
