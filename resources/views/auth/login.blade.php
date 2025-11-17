@@ -105,11 +105,11 @@
 
 
             <div class="input-group mb-3">
-              <input type="text" class="form-control" placeholder="Email" name="email" value="{{ old('email') }}">
+              <input type="email" class="form-control" placeholder="Email" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
             </div>
 
             <div class="input-group mb-3">
-                <input type="password" class="form-control" placeholder="Password" name="password">
+                <input type="password" class="form-control" placeholder="Password" name="password" required autocomplete="current-password">
               </div>
             
             <button type="submit" class="btn btn-primary btn-block">Login</button>
