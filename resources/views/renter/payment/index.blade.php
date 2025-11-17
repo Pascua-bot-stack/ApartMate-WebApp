@@ -41,8 +41,8 @@
                           </td>
                           <td>{{ ucfirst(str_replace('_', ' ', $payment->payment_method)) }}</td>
                           <td>
-                            @if($payment->qr_code_image)
-                                <img src="{{ asset('storage/' . $payment->qr_code_image) }}" alt="GCash QR Code" class="img-fluid qr-code-thumbnail" style="max-width: 100px; height: auto; cursor: pointer;" onclick="openImageModal('{{ asset('storage/' . $payment->qr_code_image) }}')">
+                            @if($payment->qr_code_url)
+                                <img src="{{ $payment->qr_code_url }}" alt="GCash QR Code" class="img-fluid qr-code-thumbnail" style="max-width: 100px; height: auto; cursor: pointer;" onclick="openImageModal('{{ $payment->qr_code_url }}')">
                                 <br><small class="text-muted">Click to zoom</small>
                             @else
                                 <span class="text-muted">No QR code available</span>

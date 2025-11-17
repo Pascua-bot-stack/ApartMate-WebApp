@@ -79,11 +79,11 @@
                         </div>
                         @endif
 
-                        @if($payment->qr_code_image)
+                        @if($payment->qr_code_url)
                         <div class="row mt-3">
                             <div class="col-md-12">
                                 <h5>QR Code Image</h5>
-                                <img src="{{ asset('storage/' . $payment->qr_code_image) }}" alt="QR Code" class="img-fluid" style="max-width: 300px; cursor: pointer;" onclick="openImageModal('{{ asset('storage/' . $payment->qr_code_image) }}')">
+                                <img src="{{ $payment->qr_code_url }}" alt="QR Code" class="img-fluid" style="max-width: 300px; cursor: pointer;" onclick="openImageModal('{{ $payment->qr_code_url }}')">
                                 <br><small class="text-muted">Click image to zoom</small>
                             </div>
                         </div>

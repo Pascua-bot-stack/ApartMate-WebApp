@@ -3,6 +3,7 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 class Payment extends Model
 {
@@ -25,6 +26,19 @@ class Payment extends Model
         'payment_date' => 'datetime',
         'amount' => 'decimal:2'
     ];
+
+    public function getQrCodeUrlAttribute()
+    {
+        if (! $this->qr_code_image) {
+            return null;
+        }
+
+        if (Storage::disk('public')->exists($this->qr_code_image)) {
+            return Storage::url($this->qr_code_image);
+        }
+
+        return null;
+    }
 
     public function booking()
     {

@@ -34,10 +34,10 @@
                             <input type="file" class="form-control" id="qr_code_image" name="qr_code_image" accept="image/*">
                             <small class="form-text text-muted">Upload QR code image for GCash payments</small>
                             
-                            @if($payment->qr_code_image)
+                            @if($payment->qr_code_url)
                             <div class="mt-2">
                                 <label>Current QR Code:</label>
-                                <img src="{{ asset('storage/' . $payment->qr_code_image) }}" alt="Current QR Code" class="img-fluid" style="max-width: 200px;">
+                                <img src="{{ $payment->qr_code_url }}" alt="Current QR Code" class="img-fluid" style="max-width: 200px;">
                             </div>
                             @endif
                         </div>
