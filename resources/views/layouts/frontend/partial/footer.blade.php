@@ -11,7 +11,7 @@
             <h2 class="head">Contact Us</h2>
             <p> <i class="fas fa-map-marker-alt"></i> ApartMate</p>
             <p><i class="fas fa-phone"></i> 09123456789</p>
-            <p><i class="fas fa-envelope"></i> s.konavarro@usm.edu.ph</p>
+            <p><i class="fas fa-envelope"></i> apartmate@gmail.com</p>
           </div>
 
           <div class="col-md-4 social">
