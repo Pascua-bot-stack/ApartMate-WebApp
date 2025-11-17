@@ -90,7 +90,7 @@
                                 </td>
                             </tr>
                             <tr>
-                                <th>Share</th>
+                                <th>Images</th>
                                 <td>
                                     <div class="addthis_inline_share_toolbox"></div>
                                 </td>

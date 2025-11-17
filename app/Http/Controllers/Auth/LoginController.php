@@ -46,9 +46,9 @@ class LoginController extends Controller
      * @return mixed
      */
     public function username()
-{
-    return 'username'; // use username for login
-}
+    {
+        return 'email'; // use email for login
+    }
 
     protected function authenticated($request, $user)
     {

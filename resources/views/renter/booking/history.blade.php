@@ -76,8 +76,8 @@
                             @endisset
                           </td>
                           <td>
-                            @if(isset($payments) && isset($payments[$book->id]) && isset($payments[$book->id]->qr_code_image) && $payments[$book->id]->qr_code_image)
-                                <img src="{{ asset('storage/' . $payments[$book->id]->qr_code_image) }}" alt="GCash QR Code" style="max-width: 100px; height: auto; cursor: pointer;" onclick="openImageModal('{{ asset('storage/' . $payments[$book->id]->qr_code_image) }}')">
+                            @if(isset($payments) && isset($payments[$book->id]) && $payments[$book->id]->qr_code_url)
+                                <img src="{{ $payments[$book->id]->qr_code_url }}" alt="GCash QR Code" style="max-width: 100px; height: auto; cursor: pointer;" onclick="openImageModal('{{ $payments[$book->id]->qr_code_url }}')">
                                 <br><small class="text-muted">Click to zoom</small>
                             @else
                                 <span class="text-muted">No QR code available</span>

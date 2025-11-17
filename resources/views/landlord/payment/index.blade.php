@@ -26,6 +26,7 @@
                             <th>Amount</th>
                             <th>Status</th>
                             <th>Payment Method</th>
+                            <th>Receipt</th>
                             <th>Action</th>
                         </tr>
                         </thead>
@@ -43,6 +44,14 @@
                           </td>
                           <td>{{ ucfirst(str_replace('_', ' ', $payment->payment_method)) }}</td>
                           <td>
+                            @if($payment->receipt_url)
+                                <span class="badge badge-success">Uploaded</span>
+                                <br><small class="text-muted">View in details</small>
+                            @else
+                                <span class="badge badge-warning">Not Uploaded</span>
+                            @endif
+                          </td>
+                          <td>
                             <a href="{{ route('landlord.payment.show', $payment->id) }}" class="btn btn-success btn-sm">View</a>
                             <a href="{{ route('landlord.payment.edit', $payment->id) }}" class="btn btn-info btn-sm">Edit</a>
                             <button class="btn btn-danger btn-sm" type="button" onclick="deletePayment({{ $payment->id }})">
@@ -52,7 +61,7 @@
                         </tr>
                         @empty
                         <tr>
-                          <td colspan="7" class="text-center">No payments found.</td>
+                          <td colspan="8" class="text-center">No payments found.</td>
                         </tr>
                         @endforelse
                         </tbody>

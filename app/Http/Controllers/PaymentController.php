@@ -1,5 +1,4 @@
 <?php
-<?php
 
 namespace App\Http\Controllers;
 
@@ -10,23 +9,32 @@ use App\Payment;
 
 class PaymentController extends Controller
 {
-    public function uploadReceipt(Request $request, $paymentId)
+    public function uploadReceipt(Request $request, Payment $payment)
     {
+        // Verify the payment belongs to the authenticated renter
+        if ($payment->renter_id !== Auth::id()) {
+            session()->flash('danger', 'Unauthorized access to payment.');
+            return redirect()->route('renter.payment.index');
+        }
+
         $request->validate([
             'receipt' => 'required|image|mimes:jpeg,png,jpg,gif|max:5120',
         ]);
 
-        $payment = Payment::findOrFail($paymentId);
-
-        if ($payment->renter_id !== Auth::id()) {
-            abort(403);
+        // Delete old receipt if exists
+        if ($payment->receipt_path && Storage::disk('public')->exists($payment->receipt_path)) {
+            Storage::disk('public')->delete($payment->receipt_path);
         }
 
-        $path = $request->file('receipt')->store('receipts', 'public');
+        // Store new receipt
+        $image = $request->file('receipt');
+        $imageName = time() . '_' . uniqid() . '.' . $image->getClientOriginalExtension();
+        $path = $image->storeAs('public/payment_receipts', $imageName);
 
-        $payment->receipt_path = $path;
+        $payment->receipt_path = 'payment_receipts/' . $imageName;
         $payment->save();
 
-        return back()->with('status', 'Receipt uploaded successfully.');
+        session()->flash('success', 'Receipt uploaded successfully.');
+        return redirect()->back();
     }
 }

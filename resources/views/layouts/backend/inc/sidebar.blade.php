@@ -108,7 +108,7 @@
           </a>
         </li>
         <li class="nav-item has-treeview">
-          <a href="{{ route('welcome') }}" class="nav-link">
+          <a href="{{ route('home') }}" class="nav-link">
             <i class="fa fa-chevron-circle-left" aria-hidden="true"></i>
             <p class="pl-2">
               Go To Home Page
@@ -197,7 +197,7 @@
           </a>
         </li>
         <li class="nav-item has-treeview">
-          <a href="{{ route('welcome') }}" class="nav-link">
+          <a href="{{ route('home') }}" class="nav-link">
             <i class="fa fa-chevron-circle-left" aria-hidden="true"></i>
             <p class="pl-2">
               Go To Home Page
@@ -284,7 +284,7 @@
         </li>
 
         <li class="nav-item has-treeview">
-          <a href="{{ route('welcome') }}" class="nav-link">
+          <a href="{{ route('home') }}" class="nav-link">
             <i class="fa fa-chevron-circle-left" aria-hidden="true"></i>
             <p class="pl-2">
               Go To Home Page

@@ -25,6 +25,7 @@
                             <th>Status</th>
                             <th>Payment Method</th>
                             <th>GCash QR Code</th>
+                            <th>Receipt</th>
                             <th>Action</th>
                         </tr>
                         </thead>
@@ -41,11 +42,19 @@
                           </td>
                           <td>{{ ucfirst(str_replace('_', ' ', $payment->payment_method)) }}</td>
                           <td>
-                            @if($payment->qr_code_image)
-                                <img src="{{ asset('storage/' . $payment->qr_code_image) }}" alt="GCash QR Code" class="img-fluid qr-code-thumbnail" style="max-width: 100px; height: auto; cursor: pointer;" onclick="openImageModal('{{ asset('storage/' . $payment->qr_code_image) }}')">
+                            @if($payment->qr_code_url)
+                                <img src="{{ $payment->qr_code_url }}" alt="GCash QR Code" class="img-fluid qr-code-thumbnail" style="max-width: 100px; height: auto; cursor: pointer;" onclick="openImageModal('{{ $payment->qr_code_url }}')">
                                 <br><small class="text-muted">Click to zoom</small>
                             @else
                                 <span class="text-muted">No QR code available</span>
+                            @endif
+                          </td>
+                          <td>
+                            @if($payment->receipt_url)
+                                <span class="badge badge-success">Uploaded</span>
+                                <br><small class="text-muted">View in details</small>
+                            @else
+                                <span class="badge badge-warning">Not Uploaded</span>
                             @endif
                           </td>
                           <td>
@@ -54,7 +63,7 @@
                         </tr>
                         @empty
                         <tr>
-                          <td colspan="7" class="text-center">No payments found.</td>
+                          <td colspan="8" class="text-center">No payments found.</td>
                         </tr>
                         @endforelse
                         </tbody>

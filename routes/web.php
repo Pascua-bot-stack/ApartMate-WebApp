@@ -118,7 +118,7 @@ Route::group(['as' => 'renter.', 'prefix' => 'renter', 'middleware' => ['auth', 
 
         Route::get('payment', [App\Http\Controllers\Renter\DashboardController::class, 'paymentIndex'])->name('payment.index');
         Route::get('payment/{payment}', [App\Http\Controllers\Renter\DashboardController::class, 'paymentShow'])->name('payment.show');
-        Route::post('/payments/{payment}/upload-receipt', [PaymentController::class, 'uploadReceipt'])->name('payments.uploadReceipt')->middleware('auth');
+        Route::post('payment/{payment}/upload-receipt', [App\Http\Controllers\PaymentController::class, 'uploadReceipt'])->name('payment.uploadReceipt');
 
 
         Route::post('review', [App\Http\Controllers\Renter\DashboardController::class, 'review'])->name('review');
