@@ -9,6 +9,7 @@ use App\Http\Controllers\Controller;
 use App\Payment;
 use App\Review;
 use App\User;
+use App\HelpRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -132,6 +133,25 @@ class DashboardController extends Controller
     }
 
     public function help(){
-        return view('renter.help.help');
+        $helpRequests = HelpRequest::where('user_id', Auth::id())
+            ->with('repliedBy')
+            ->latest()
+            ->paginate(10);
+        return view('renter.help.help', compact('helpRequests'));
+    }
+
+    public function submitHelpRequest(Request $request){
+        $this->validate($request, [
+            'suggestions' => 'required|min:10'
+        ]);
+
+        $helpRequest = new HelpRequest();
+        $helpRequest->user_id = Auth::id();
+        $helpRequest->message = $request->suggestions;
+        $helpRequest->status = 'pending';
+        $helpRequest->save();
+
+        session()->flash('success', 'Your question/suggestion has been submitted successfully! We will get back to you soon.');
+        return redirect()->back();
     }
 }

@@ -107,6 +107,16 @@
             </p>
           </a>
         </li>
+
+        <li class="nav-item has-treeview">
+          <a href="{{ route('admin.help.index') }}"
+            class="nav-link {{ Request::is('admin/help-requests*') ? 'active' : '' }}">
+            <i class="fas fa-question-circle"></i>
+            <p class="pl-2">
+              Help Requests
+            </p>
+          </a>
+        </li>
         <li class="nav-item has-treeview">
           <a href="{{ route('home') }}" class="nav-link">
             <i class="fa fa-chevron-circle-left" aria-hidden="true"></i>
@@ -193,6 +203,16 @@
           <i class="fa fa-credit-card" aria-hidden="true"></i>
             <p class="pl-2">
               Payment Management
+            </p>
+          </a>
+        </li>
+
+        <li class="nav-item has-treeview">
+          <a href="{{ route('landlord.help.index') }}"
+            class="nav-link {{ Request::is('landlord/help-requests*') ? 'active' : '' }}">
+            <i class="fas fa-question-circle"></i>
+            <p class="pl-2">
+              Help Requests
             </p>
           </a>
         </li>
