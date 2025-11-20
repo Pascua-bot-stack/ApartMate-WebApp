@@ -22,8 +22,6 @@ use App\Http\Controllers\PaymentController;
 Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('welcome');
 
 
-Route::get('/privacy', [PrivacyController::class, 'show'])->name('privacy.show');
-
 //filter routes
 Route::get('/descending-order-houses-price', [App\Http\Controllers\HomeController::class, 'highToLow'])->name('highToLow');
 Route::get('/ascending-order-houses-price', [App\Http\Controllers\HomeController::class, 'lowToHigh'])->name('lowToHigh');

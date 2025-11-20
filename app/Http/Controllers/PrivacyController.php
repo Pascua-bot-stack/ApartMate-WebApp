@@ -7,12 +7,6 @@ use Illuminate\Support\Facades\Auth;
 
 class PrivacyController extends Controller
 {
-    // ✅ Show the Privacy Policy page
-    public function show()
-    {
-        return view('privacy'); // points to resources/views/privacy.blade.php
-    }
-
     // ✅ Accept the Privacy Policy (for authenticated users)
     public function accept(Request $request)
     {
