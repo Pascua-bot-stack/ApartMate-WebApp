@@ -28,8 +28,11 @@ class BookingController extends Controller
 
 
         $house = House::where('address', $book->address)->first();
-        $house->status = 0;
-
+        
+        if ($house) {
+            $house->status = 0;
+            $house->save();
+        }
 
         $renterContact = $book->renter->contact;
         $renterName = $book->renter->name;
@@ -59,7 +62,6 @@ class BookingController extends Controller
 
 
 
-        $house->save();
         $book->leave = "Currently Staying";
         $book->booking_status = "booked";
         $book->save();
@@ -123,8 +125,11 @@ class BookingController extends Controller
         $book = Booking::findOrFail($id);
 
         $house = House::where('address', $book->address)->first();
-        $house->status = 1;
-        $house->save();
+        
+        if ($house) {
+            $house->status = 1;
+            $house->save();
+        }
 
         $now = Carbon::now();
         $now = $now->format('F d, Y');
