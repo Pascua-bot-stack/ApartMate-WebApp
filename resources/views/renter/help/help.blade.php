@@ -30,6 +30,7 @@
                   <th>#</th>
                   <th>Message</th>
                   <th>Status</th>
+                  <th>Read Receipt</th>
                   <th>Reply</th>
                   <th>Submitted</th>
                 </tr>
@@ -46,6 +47,16 @@
                       <span class="badge badge-info">Read</span>
                     @else
                       <span class="badge badge-success">Responded</span>
+                    @endif
+                  </td>
+                  <td>
+                    @if($request->read_at && $request->readBy)
+                      <small class="text-muted">
+                        <i class="fas fa-check-circle text-success"></i> Read by <strong>{{ $request->readBy->name }}</strong><br>
+                        <small>{{ $request->read_at->format('M d, Y h:i A') }}</small>
+                      </small>
+                    @else
+                      <span class="badge badge-secondary">Not read yet</span>
                     @endif
                   </td>
                   <td>
@@ -82,6 +93,22 @@
                     @endif
                   </div>
                 </div>
+                
+                @if($request->read_at && $request->readBy)
+                <div class="alert alert-info mb-3">
+                  <i class="fas fa-check-circle text-success"></i> 
+                  <strong>Read Receipt:</strong> Your help request was read by <strong>{{ $request->readBy->name }}</strong> on {{ $request->read_at->format('F d, Y at h:i A') }}
+                  <br><small class="text-muted">
+                    <i class="fas fa-hourglass-half"></i> 
+                    Read {{ $request->read_at->diffForHumans() }}
+                  </small>
+                </div>
+                @else
+                <div class="alert alert-warning mb-3">
+                  <i class="fas fa-clock text-warning"></i> 
+                  <strong>Status:</strong> Your help request hasn't been read yet by admin/landlord.
+                </div>
+                @endif
                 
                 <div class="mb-3">
                   <strong>Your Question/Message:</strong>

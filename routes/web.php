@@ -60,6 +60,7 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => ['auth', 'a
         Route::post('profile-info/update/', [App\Http\Controllers\Admin\SettingsController::class, 'updateProfile'])->name('profile.update');
 
         Route::get('booked-houses-list', [App\Http\Controllers\Admin\BookingController::class, 'bookedList'])->name('booked.list');
+        Route::get('pending-booking-requests', [App\Http\Controllers\Admin\BookingController::class, 'pendingList'])->name('pending.bookings');
         Route::get('booked-houses-history', [App\Http\Controllers\Admin\BookingController::class, 'historyList'])->name('history.list');
         Route::delete('remove-booking/{id}', [App\Http\Controllers\Admin\BookingController::class, 'removeBooking'])->name('remove.book');
 

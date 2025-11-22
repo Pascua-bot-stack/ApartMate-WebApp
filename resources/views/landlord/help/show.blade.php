@@ -66,6 +66,23 @@
                                         @endif
                                     </td>
                                 </tr>
+                                @if($helpRequest->read_at && $helpRequest->readBy)
+                                <tr>
+                                    <th>📖 Read Receipt</th>
+                                    <td>
+                                        <div class="alert alert-info mb-0">
+                                            <i class="fas fa-check-circle text-success"></i> 
+                                            <strong>Read by:</strong> {{ $helpRequest->readBy->name }}<br>
+                                            <i class="far fa-clock text-muted"></i> 
+                                            <strong>Read on:</strong> {{ $helpRequest->read_at->format('F d, Y at h:i A') }}<br>
+                                            <small class="text-muted">
+                                                <i class="fas fa-hourglass-half"></i> 
+                                                Read {{ $helpRequest->read_at->diffForHumans() }}
+                                            </small>
+                                        </div>
+                                    </td>
+                                </tr>
+                                @endif
                                 <tr>
                                     <th>Submitted At</th>
                                     <td>{{ $helpRequest->created_at->format('F d, Y h:i A') }}</td>

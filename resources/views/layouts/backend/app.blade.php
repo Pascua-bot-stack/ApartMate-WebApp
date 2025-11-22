@@ -22,7 +22,9 @@
     @include('layouts.backend.inc.sidebar')
   <!-- Content Wrapper. Contains page content -->
   <div class="content-wrapper">
-
+    <!-- Notifications -->
+    @include('partials.notifications')
+    
     <!-- Main content -->
     @yield('content')
   </div>

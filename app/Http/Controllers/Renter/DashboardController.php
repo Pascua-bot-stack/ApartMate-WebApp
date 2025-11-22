@@ -20,7 +20,17 @@ class DashboardController extends Controller
         $areas = Area::latest()->get();
         $renters = User::where('role_id', 3)->get();
         $landlords = User::where('role_id', 2)->get();
-        return view('renter.dashboard', compact('renters', 'houses', 'areas', 'landlords'));
+        
+        // Notification counts
+        $pendingBookingRequestsCount = Booking::where('renter_id', Auth::id())
+            ->where('booking_status', 'requested')
+            ->count();
+        $pendingHelpRequestsCount = HelpRequest::where('user_id', Auth::id())
+            ->where('status', 'pending')
+            ->count();
+        $totalNotifications = $pendingBookingRequestsCount + $pendingHelpRequestsCount;
+        
+        return view('renter.dashboard', compact('renters', 'houses', 'areas', 'landlords', 'pendingBookingRequestsCount', 'pendingHelpRequestsCount', 'totalNotifications'));
     }
 
     public function areas(){
@@ -101,7 +111,10 @@ class DashboardController extends Controller
     }
 
     public function bookingPending(){
-        $books = Booking::where('renter_id', Auth::id())->where('booking_status', "requested")->get();
+        $books = Booking::where('renter_id', Auth::id())
+            ->where('booking_status', "requested")
+            ->with(['landlord', 'readBy'])
+            ->get();
         return view('renter.booking.pending', compact('books'));
     }
 
@@ -134,7 +147,7 @@ class DashboardController extends Controller
 
     public function help(){
         $helpRequests = HelpRequest::where('user_id', Auth::id())
-            ->with('repliedBy')
+            ->with(['repliedBy', 'readBy'])
             ->latest()
             ->paginate(10);
         return view('renter.help.help', compact('helpRequests'));

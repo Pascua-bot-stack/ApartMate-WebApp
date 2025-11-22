@@ -12,7 +12,20 @@ use Illuminate\Support\Facades\Auth;
 class BookingController extends Controller
 {
     public function bookingRequestListForLandlord(){
-        $books = Booking::where('landlord_id', Auth::id())->where('booking_status', 'requested')->get();
+        $books = Booking::with(['renter', 'readBy'])
+            ->where('landlord_id', Auth::id())
+            ->where('booking_status', 'requested')
+            ->get();
+        
+        // Automatically mark booking requests as read when viewing the list
+        Booking::where('landlord_id', Auth::id())
+            ->where('booking_status', 'requested')
+            ->whereNull('read_at')
+            ->update([
+                'read_at' => now(),
+                'read_by' => Auth::id()
+            ]);
+        
         return view('landlord.booking.requested', compact('books'));
     }
 

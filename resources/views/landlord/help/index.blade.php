@@ -25,6 +25,7 @@
                           <th>User Email</th>
                           <th>Message Preview</th>
                           <th>Status</th>
+                          <th>Read Receipt</th>
                           <th>Submitted At</th>
                           <th>Action</th>
                         </tr>
@@ -55,6 +56,16 @@
                                 <span class="badge badge-info">Read</span>
                             @else
                                 <span class="badge badge-success">Responded</span>
+                            @endif
+                          </td>
+                          <td>
+                            @if($helpRequest->read_at && $helpRequest->readBy)
+                                <small class="text-muted">
+                                    <i class="fas fa-check-circle text-success"></i> Read by <strong>{{ $helpRequest->readBy->name }}</strong><br>
+                                    <small>{{ $helpRequest->read_at->format('M d, Y h:i A') }}</small>
+                                </small>
+                            @else
+                                <span class="badge badge-secondary">Not read yet</span>
                             @endif
                           </td>
                           <td>{{ $helpRequest->created_at->format('F d, Y h:i A') }}</td>

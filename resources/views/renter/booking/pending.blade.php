@@ -26,6 +26,7 @@
                           <th>Rent</th>
                           <th>Landlord Name</th>
                           <th>Landlord Contact</th>
+                          <th>Read Receipt</th>
                           <th>Action</th>
                           
                         </tr>
@@ -50,6 +51,16 @@
                             @else 
                                 This landlord is deleted by admin
                             @endisset
+                          </td>
+                          <td>
+                            @if($book->read_at && $book->readBy)
+                              <small class="text-muted">
+                                <i class="fas fa-check-circle text-success"></i> Read by <strong>{{ $book->readBy->name }}</strong><br>
+                                <small>{{ $book->read_at->format('M d, Y h:i A') }}</small>
+                              </small>
+                            @else
+                              <span class="badge badge-warning">Not viewed yet</span>
+                            @endif
                           </td>
                           <td>
                            

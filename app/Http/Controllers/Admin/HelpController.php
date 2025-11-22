@@ -10,15 +10,27 @@ use Illuminate\Support\Facades\Auth;
 class HelpController extends Controller
 {
     public function index(){
-        $helpRequests = HelpRequest::with('user')->latest()->paginate(10);
+        $helpRequests = HelpRequest::with(['user', 'readBy'])->latest()->paginate(10);
+        
+        // Automatically mark pending help requests as read when viewing the list
+        HelpRequest::where('status', 'pending')
+            ->whereNull('read_at')
+            ->update([
+                'read_at' => now(),
+                'read_by' => Auth::id(),
+                'status' => 'read'
+            ]);
+        
         return view('admin.help.index', compact('helpRequests'));
     }
 
     public function show($id){
-        $helpRequest = HelpRequest::with(['user', 'repliedBy'])->findOrFail($id);
+        $helpRequest = HelpRequest::with(['user', 'repliedBy', 'readBy'])->findOrFail($id);
         
-        // Mark as read if still pending
-        if($helpRequest->status == 'pending'){
+        // Automatically mark as read if not already read
+        if($helpRequest->status == 'pending' || is_null($helpRequest->read_at)){
+            $helpRequest->read_at = now();
+            $helpRequest->read_by = Auth::id();
             $helpRequest->status = 'read';
             $helpRequest->save();
         }

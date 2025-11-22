@@ -28,6 +28,7 @@
                           <th>Contact</th>
                           <th>National ID</th>
                           <th>Email</th>
+                          <th>Read Receipt</th>
                           <th colspan="2">Action</th>
                         </tr>
                         </thead>
@@ -65,6 +66,16 @@
                             @else 
                                 This renter is deleted by admin
                             @endisset
+                          </td>
+                          <td>
+                            @if($book->read_at && $book->readBy)
+                                <small class="text-muted">
+                                    <i class="fas fa-check-circle text-success"></i> Read by <strong>{{ $book->readBy->name }}</strong><br>
+                                    <small>{{ $book->read_at->format('M d, Y h:i A') }}</small>
+                                </small>
+                            @else
+                                <span class="badge badge-warning">Not read yet</span>
+                            @endif
                           </td>
                           <td>
                              {{-- start accept form --}}
