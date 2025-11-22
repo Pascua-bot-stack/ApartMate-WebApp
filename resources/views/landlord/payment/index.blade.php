@@ -33,7 +33,7 @@
                         <tbody>
                         @forelse($payments as $payment)
                         <tr>
-                          <td>{{ $payment->payment_date->format('M d, Y') }}</td>
+                          <td>{{ \Carbon\Carbon::parse($payment->payment_date)->format('M d, Y') }}</td>
                           <td>{{ $payment->renter ? $payment->renter->name : 'N/A' }}</td>
                           <td>{{ $payment->booking ? $payment->booking->address : 'N/A' }}</td>
                           <td>₱{{ number_format($payment->amount, 2) }}</td>

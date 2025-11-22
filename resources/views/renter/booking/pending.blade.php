@@ -96,7 +96,7 @@
    });
 
    function cancel(id){
-           if (confirm('Book this Apartment?')) {
+           if (confirm('Cancel Booking?')) {
                event.preventDefault();
                document.getElementById('cancel-form').submit();
            }

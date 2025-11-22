@@ -34,7 +34,7 @@
                                     </tr>
                                     <tr>
                                         <th>Payment Date</th>
-                                        <td>{{ $payment->payment_date->format('M d, Y') }}</td>
+                                        <td>{{ \Carbon\Carbon::parse($payment->payment_date)->format('M d, Y') }}</td>
                                     </tr>
                                 </table>
                             </div>

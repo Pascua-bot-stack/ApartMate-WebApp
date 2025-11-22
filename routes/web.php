@@ -22,8 +22,6 @@ use App\Http\Controllers\PaymentController;
 Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('welcome');
 
 
-Route::get('/privacy', [PrivacyController::class, 'show'])->name('privacy.show');
-
 //filter routes
 Route::get('/descending-order-houses-price', [App\Http\Controllers\HomeController::class, 'highToLow'])->name('highToLow');
 Route::get('/ascending-order-houses-price', [App\Http\Controllers\HomeController::class, 'lowToHigh'])->name('lowToHigh');
@@ -65,6 +63,12 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => ['auth', 'a
         Route::get('booked-houses-history', [App\Http\Controllers\Admin\BookingController::class, 'historyList'])->name('history.list');
         Route::delete('remove-booking/{id}', [App\Http\Controllers\Admin\BookingController::class, 'removeBooking'])->name('remove.book');
 
+        Route::get('help-requests', [App\Http\Controllers\Admin\HelpController::class, 'index'])->name('help.index');
+        Route::get('help-requests/{id}', [App\Http\Controllers\Admin\HelpController::class, 'show'])->name('help.show');
+        Route::post('help-requests/{id}/reply', [App\Http\Controllers\Admin\HelpController::class, 'reply'])->name('help.reply');
+        Route::post('help-requests/{id}/update-status', [App\Http\Controllers\Admin\HelpController::class, 'updateStatus'])->name('help.updateStatus');
+        Route::delete('help-requests/{id}', [App\Http\Controllers\Admin\HelpController::class, 'destroy'])->name('help.destroy');
+
     });
 
 //landlord
@@ -95,6 +99,12 @@ Route::group(['as' => 'landlord.', 'prefix' => 'landlord', 'middleware' => ['aut
          */
         Route::resource('payment', App\Http\Controllers\Landlord\PaymentController::class);
         Route::get('payment-info', [App\Http\Controllers\Landlord\SettingsController::class, 'showPayment'])->name('payment.show');
+
+        Route::get('help-requests', [App\Http\Controllers\Landlord\HelpController::class, 'index'])->name('help.index');
+        Route::get('help-requests/{id}', [App\Http\Controllers\Landlord\HelpController::class, 'show'])->name('help.show');
+        Route::post('help-requests/{id}/reply', [App\Http\Controllers\Landlord\HelpController::class, 'reply'])->name('help.reply');
+        Route::post('help-requests/{id}/update-status', [App\Http\Controllers\Landlord\HelpController::class, 'updateStatus'])->name('help.updateStatus');
+        Route::delete('help-requests/{id}', [App\Http\Controllers\Landlord\HelpController::class, 'destroy'])->name('help.destroy');
     });
 
 //renter
@@ -126,6 +136,7 @@ Route::group(['as' => 'renter.', 'prefix' => 'renter', 'middleware' => ['auth', 
         Route::post('review-update/{id}', [App\Http\Controllers\Renter\DashboardController::class, 'reviewUpdate'])->name('review.update');
 
         Route::get('help', [App\Http\Controllers\Renter\DashboardController::class, 'help'])->name('help');
+        Route::post('help/submit', [App\Http\Controllers\Renter\DashboardController::class, 'submitHelpRequest'])->name('help.submit');
         
         Route::post('/privacy/accept', [PrivacyController::class, 'accept'])->name('privacy.accept')->middleware('auth');
     });

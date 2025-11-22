@@ -220,8 +220,62 @@
 <div class="form-check mt-3 mb-3 text-light">
   <input class="form-check-input" type="checkbox" id="privacy" name="privacy" required>
   <label class="form-check-label" for="privacy">
-    I agree to the <a href="{{ route('privacy.show') }}" target="_blank" class="text-info">Data Privacy Act</a>.
+    I agree to the 
+    <button type="button" class="btn btn-link text-info p-0 align-baseline" data-toggle="modal" data-target="#privacyModal">
+        Data Privacy Act
+    </button>.
   </label>
+</div>
+
+<!-- Modal -->
+<div class="modal fade privacy-modal" id="privacyModal" tabindex="-1" role="dialog" aria-labelledby="privacyModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header border-0">
+        <h5 class="modal-title" id="privacyModalLabel">Data Privacy Notice</h5>
+        <button type="button" class="close text-light" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body privacy-content">
+        <p class="text-muted">
+            ApartMate collects and processes your personal information solely to
+            provide the services you sign up for, fulfill legal obligations, and
+            keep the platform secure. We only collect data that you voluntarily
+            provide during registration or while using the application.
+        </p>
+
+        <h6 class="mt-4">What We Collect</h6>
+        <ul>
+            <li>Account information such as name, username, and email address</li>
+            <li>Identity and contact details like national ID number and phone</li>
+            <li>Usage information needed to keep your account secure</li>
+        </ul>
+
+        <h6 class="mt-4">How We Use Your Data</h6>
+        <p class="text-muted">
+            Your information is used for authentication, listing management, renter–landlord
+            coordination, and legal compliance. It is never sold or shared with third parties
+            without your consent, unless required by law.
+        </p>
+
+        <h6 class="mt-4">Your Rights</h6>
+        <ul>
+            <li>Access, update, or delete your information at any time</li>
+            <li>Withdraw consent to processing (subject to legal requirements)</li>
+            <li>Contact us for questions at <a href="mailto:support@apartmate.test">support@apartmate.test</a></li>
+        </ul>
+
+        <p class="mt-4 text-muted">
+            By registering, you acknowledge that you have read and understood this notice and
+            consent to the processing of your personal data in accordance with the Data Privacy Act of 2012.
+        </p>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
 </div>
 
             <button type="submit" class="btn btn-primary btn-block">Register</button>
@@ -250,6 +304,17 @@
     }
     .icon {
         font-size: 25px;
+    }
+    .privacy-modal .modal-content{
+        background: rgba(0, 0, 0, 0.9);
+        color: #fff;
+    }
+    .privacy-modal .privacy-content{
+        max-height: 60vh;
+        overflow-y: auto;
+    }
+    ul{
+        list-style-type: none;
     }
 
 </style>
